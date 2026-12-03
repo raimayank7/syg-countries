@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-tcpports-82edbd176f', SHELL = ["/tcpports/assets/site.css?v=36eb89c45d", "/tcpports/assets/site.js?v=9977d20129", "/tcpports/icons/logo-light.webp", "/tcpports/icons/logo-dark.webp"];
+const CACHE = 'syg-m-tcpports-23cd7003ad', SHELL = ["/tcpports/assets/site.css?v=a92f723151", "/tcpports/assets/site.js?v=9977d20129", "/tcpports/icons/logo-light.webp", "/tcpports/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-tcpports-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
